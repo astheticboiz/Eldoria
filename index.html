@@ -1,0 +1,309 @@
+<!-- 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b18" />
+  <title>Eldoria — The Forgotten Wilds</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="importmap">
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="world"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <div>
+          <strong>ELDORIA</strong>
+          <small>THE FORGOTTEN WILDS</small>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-button" id="map-button" title="World map (M)">⌖ <span>MAP</span></button>
+        <button class="icon-button" id="journal-button" title="Quest journal (J)">▤ <span>JOURNAL</span></button>
+        <button class="icon-button" id="inventory-button" title="Inventory (I)">▣ <span>BAG</span></button>
+      </div>
+    </header>
+
+    <section class="player-panel panel">
+      <div class="player-heading">
+        <div class="avatar">R</div>
+        <div>
+          <strong>Riven</strong>
+          <small>Wanderer · Level <span id="level">1</span></small>
+        </div>
+        <span class="level-badge" id="level-badge">LV 1</span>
+      </div>
+
+      <div class="stat-line">
+        <span>VITALITY</span>
+        <b id="hp-text">100 / 100</b>
+      </div>
+      <div class="bar"><i id="hp-bar" class="health-fill"></i></div>
+
+      <div class="stat-line">
+        <span>EXPERIENCE</span>
+        <b id="xp-text">0 / 100 XP</b>
+      </div>
+      <div class="bar xp-bar"><i id="xp-bar"></i></div>
+
+      <div class="currency">
+        <span>◈ <b id="gold">100</b> GOLD</span>
+        <span>✧ <b id="herb-count">0</b> HERBS</span>
+      </div>
+    </section>
+
+    <section class="quest-panel panel">
+      <div class="panel-title">
+        <span>✧ ACTIVE QUEST</span>
+        <button id="all-quests">VIEW ALL</button>
+      </div>
+      <h3 id="quest-title">A Quiet Clearing</h3>
+      <p id="quest-description">Defeat 3 wild creatures.</p>
+      <div class="quest-progress">
+        <span id="quest-progress-text">0 / 3</span>
+        <div class="bar"><i id="quest-progress-bar"></i></div>
+      </div>
+    </section>
+
+    <section id="boss-hud" class="boss-hud hidden" aria-live="polite">
+      <div class="boss-name"><span>FINAL GUARDIAN</span><strong>THE HOLLOW KING</strong></div>
+      <div class="boss-track"><i id="boss-hp-bar"></i></div>
+      <small id="boss-hp-text">1100 / 1100</small>
+    </section>
+
+    <div class="location-label">
+      <span class="location-dot"></span>
+      <div>
+        <small>YOU ARE EXPLORING</small>
+        <strong id="location-name">The Verdant Reach</strong>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite">
+      The wilds are calling. Explore and make your own story.
+    </div>
+
+    <div id="nearby-prompt" class="nearby-prompt hidden">
+      Press <kbd>E</kbd> to interact
+    </div>
+
+    <footer class="bottom-bar">
+      <div class="weapon-slots" id="weapon-slots">
+        <button class="weapon-slot selected" data-weapon="sword">
+          <kbd>1</kbd><span>⚔</span><small>SWORD</small>
+        </button>
+        <button class="weapon-slot locked" data-weapon="bow">
+          <kbd>2</kbd><span>🏹</span><small>BOW</small>
+        </button>
+        <button class="weapon-slot locked" data-weapon="pistol">
+          <kbd>3</kbd><span>✧</span><small>WAND</small>
+        </button>
+        <button class="weapon-slot locked" data-weapon="rifle">
+          <kbd>4</kbd><span>⚔</span><small>GREAT SWORD</small>
+        </button>
+      </div>
+
+      <div class="controls-hint">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span>
+        <span><kbd>SPACE</kbd> ATTACK</span>
+        <span><kbd>E</kbd> INTERACT</span>
+        <span><kbd>Q</kbd> HEAL</span>
+        <span><kbd>SHIFT</kbd> DODGE</span>
+        <span>MOUSE DRAG · CAMERA</span>
+      </div>
+
+      <div class="daytime">
+        <span>☀</span>
+        <div>
+          <small>WORLD TIME</small>
+          <strong id="world-time">MORNING</strong>
+        </div>
+      </div>
+    </footer>
+
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <section class="modal panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button id="modal-close" class="modal-close" aria-label="Close">×</button>
+        <div class="eyebrow">ELDORIA · ADVENTURER'S RECORD</div>
+        <h2 id="modal-title">Journal</h2>
+        <div id="modal-content"></div>
+      </section>
+    </div>
+
+    <div class="crosshair">+</div>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eldoria — The Forgotten Wilds</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+  
+</head>
+<body>
+  <div id="game-shell">
+    <div id="world"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <div>
+          <strong>ELDORIA</strong>
+          <small>THE FORGOTTEN WILDS</small>
+        </div>
+      </div>
+
+      <nav class="top-actions">
+        <button id="map-button" class="icon-button" title="World Map (M)">⌖<span>MAP</span></button>
+        <button id="journal-button" class="icon-button" title="Quest Journal (J)">▤<span>JOURNAL</span></button>
+        <button id="inventory-button" class="icon-button" title="Inventory & Armory (I)">▣<span>BAG</span></button>
+      </nav>
+    </header>
+
+    <aside class="panel player-panel">
+      <div class="player-heading">
+        <div class="avatar">R</div>
+        <div>
+          <strong>Riven</strong>
+          <small>Wanderer · Level <span id="level">1</span></small>
+        </div>
+        <span id="level-badge" class="level-badge">LV 1</span>
+      </div>
+
+      <div class="stat-line">
+        <span>VITALITY</span>
+        <b id="hp-text">100 / 100</b>
+      </div>
+      <div class="bar"><i id="hp-bar" class="health-fill"></i></div>
+
+      <div class="stat-line">
+        <span>STAMINA</span>
+        <b id="stamina-text">100 / 100</b>
+      </div>
+      <div class="bar stamina-bar"><i id="stamina-bar"></i></div>
+
+      <div class="stat-line">
+        <span>EXPERIENCE</span>
+        <b id="xp-text">0 / 100 XP</b>
+      </div>
+      <div class="bar xp-bar"><i id="xp-bar"></i></div>
+
+      <div class="currency">
+        <span>◈ <b id="gold">100</b> GOLD</span>
+        <span>✧ <b id="herb-count">0</b> HERBS</span>
+      </div>
+    </aside>
+
+    <aside class="panel quest-panel">
+      <div class="panel-title">
+        <span>✧ ACTIVE QUEST</span>
+        <button id="all-quests">VIEW ALL</button>
+      </div>
+      <h3 id="quest-title">A Quiet Clearing</h3>
+      <p id="quest-description">Defeat 3 wild creatures.</p>
+      <div class="quest-progress">
+        <div class="bar"><i id="quest-progress-bar"></i></div>
+        <span id="quest-progress-text">0 / 3</span>
+      </div>
+    </aside>
+
+    <div id="boss-hud" class="boss-hud hidden">
+      <div class="boss-name">
+        <span>FINAL GUARDIAN</span>
+        <strong>THE HOLLOW KING</strong>
+      </div>
+      <div class="boss-track"><i id="boss-hp-bar"></i></div>
+      <small id="boss-hp-text">1100 / 1100</small>
+    </div>
+
+    <div class="location-label">
+      <span class="location-dot"></span>
+      <div>
+        <small>YOU ARE EXPLORING</small>
+        <strong id="location-name">Havenstead Village</strong>
+      </div>
+    </div>
+
+    <div id="toast" class="toast">The wilds are calling. Explore and make your own story.</div>
+    <div id="nearby-prompt" class="nearby-prompt hidden">Press <kbd>E</kbd> to interact</div>
+
+    <footer class="bottom-bar">
+      <div class="weapon-slots">
+        <button class="weapon-slot selected" data-weapon="sword">
+          <kbd>1</kbd>
+          <span>⚔</span>
+          <small>SWORD</small>
+        </button>
+        <button class="weapon-slot locked" data-weapon="bow">
+          <kbd>2</kbd>
+          <span>🏹</span>
+          <small>BOW</small>
+        </button>
+        <button class="weapon-slot locked" data-weapon="pistol">
+          <kbd>3</kbd>
+          <span>✧</span>
+          <small>WAND</small>
+        </button>
+        <button class="weapon-slot locked" data-weapon="rifle">
+          <kbd>4</kbd>
+          <span>⚔</span>
+          <small>GREATSWORD</small>
+        </button>
+      </div>
+
+      <div class="controls-hint">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span>
+        <span><kbd>SPACE</kbd> ATTACK</span>
+        <span><kbd>E</kbd> INTERACT</span>
+        <span><kbd>Q</kbd> HEAL</span>
+        <span><kbd>SHIFT</kbd> DODGE</span>
+        <span>MOUSE DRAG · CAMERA</span>
+      </div>
+
+      <div class="daytime">
+        <span>☀</span>
+        <div>
+          <small>WORLD TIME</small>
+          <strong id="world-time">MORNING</strong>
+        </div>
+      </div>
+    </footer>
+
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div class="panel modal">
+        <button id="modal-close" class="modal-close">×</button>
+        <span class="eyebrow">ELDORIA · ADVENTURER'S RECORD</span>
+        <h2 id="modal-title">Journal</h2>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
